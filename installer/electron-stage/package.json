@@ -1,0 +1,46 @@
+{
+  "name": "wcs-gems-pos",
+  "productName": "WCS Gems POS",
+  "version": "1.0.0",
+  "description": "WCS Jewelry & Gemstone Stock Inventory & POS (Offline Desktop)",
+  "author": "WCS Gems & Fine Jewelry",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.24.6",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "electron": "45.3.2"
+  },
+  "build": {
+    "appId": "com.wcsgems.pos",
+    "productName": "WCS Gems POS",
+    "asar": false,
+    "directories": {
+      "output": "/app/applet/dist-electron"
+    },
+    "files": [
+      "app-dist/**/*",
+      "electron/**/*",
+      "database/**/*",
+      "server.mjs",
+      ".env.example",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.png",
+      "signAndEditExecutable": false
+    }
+  }
+}
